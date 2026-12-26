@@ -14,13 +14,14 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 function el(tag,text,parent=app,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;parent.appendChild(e);return e}
 function home(){
   app.textContent='';
-  el('p','اختار المحاضرات:');
+  el('button','ابدأ كل الأسئلة عشوائي').onclick=()=>run(shuffle(DATA));
+  el('p','أو اختار محاضرات معينة:');
   const all=el('button','تحديد الكل / إلغاء الكل');
   const boxes=NAMES.map((n,i)=>{const l=el('label');const c=el('input','',l);c.type='checkbox';c.checked=true;c.value=i;l.append(' '+n);return c});
   all.onclick=()=>{const v=!boxes.every(b=>b.checked);boxes.forEach(b=>b.checked=v)};
   const sel=(label,opts)=>{const l=el('label',label+' ');const s=el('select','',l);opts.forEach(([v,t])=>{const o=el('option',t,s);o.value=v});return s};
   const src=sel('نوع الأسئلة:',[['all','الكل'],['1','أسئلة البنك فقط'],['0','الأسئلة الجديدة فقط']]);
-  const num=sel('عدد الأسئلة:',[['20','20'],['40','40'],['60','60'],['999','كل الأسئلة']]);
+  const num=sel('عدد الأسئلة:',[['999','كل الأسئلة'],['20','20'],['40','40'],['60','60']]);
   const msg=el('p');
   el('button','ابدأ الاختبار').onclick=()=>{
     const chosen=boxes.filter(b=>b.checked).map(b=>+b.value);
